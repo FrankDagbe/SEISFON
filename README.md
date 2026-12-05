@@ -12,8 +12,8 @@ At each observation window (3 to 60 s every 3 s, and the end of shaking) SEISFON
 | `notebooks/01_results_tables.ipynb` | Shows all tables from `results/` | No |
 | `notebooks/02_supplementary_figures.ipynb` | Draws supplementary figures S1 to S7 | No |
 | `supplementary/` | `plot_supplementary.py` and the figures it draws (PDF and PNG) | No |
-| `weights/` | The trained model, the list of stations with a learned station term, and the input scaling | No |
-| `src/seisfon_rt/` | The model, its loader, the scoring code and the data-preparation steps | No |
+| `weights/` | The trained model as one compiled file, the list of stations with a learned station term, and the input scaling | No |
+| `src/seisfon_rt/` | The loader of the trained model, the scoring code and the data-preparation steps | No |
 | `notebooks/03_run_seisfon.ipynb` | Loads the trained model and scores it on the masked stations | Yes |
 | `data/` | Empty. `data/README.md` says where the records come from | |
 
@@ -32,7 +32,8 @@ Loading the trained model:
 ```python
 import sys; sys.path.insert(0, "src")
 from seisfon_rt.load import load_seisfon
-model = load_seisfon()          # weights/seisfon_rt_best.pt, evaluation mode
+model = load_seisfon()          # weights/seisfon_model.pt, the compiled trained model (CPU)
+# estimates = model(batch)       # batch = Data(...).batch(...), see notebooks/03_run_seisfon.ipynb
 ```
 
 ## Supplementary figures
